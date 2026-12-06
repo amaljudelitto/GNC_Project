@@ -8,8 +8,8 @@ class WaypointLOSGuidance:
     for multi-waypoint path following.
     """
 
-    def __init__(self, waypoints, delta_lookahead=18.0, R_accept=12.0,
-                 use_ilos=False, kappa=0.12):
+    def __init__(self, waypoints, delta_lookahead=22.0, R_accept=14.0,
+                 use_ilos=False, kappa=0.18):
         self.waypoints = np.array(waypoints, dtype=float)
         self.Delta = delta_lookahead
         self.R_accept = R_accept
@@ -26,24 +26,30 @@ class WaypointLOSGuidance:
         x, y, _, u, v, _ = x_hat
         p = np.array([x, y])
 
-        # Waypoint switching logic
         p_k = self.waypoints[self.seg_idx]
         p_next = self.waypoints[self.seg_idx + 1]
-        if np.linalg.norm(p_next - p) < self.R_accept:
+        seg_vec = p_next - p_k
+        seg_len = np.linalg.norm(seg_vec)
+        alpha_k = np.arctan2(seg_vec[1], seg_vec[0])
+
+        dx, dy = p[0] - p_k[0], p[1] - p_k[1]
+        s_along = dx * np.cos(alpha_k) + dy * np.sin(alpha_k)
+
+        # Switch if within acceptance circle OR past the end of the segment
+        if np.linalg.norm(p_next - p) < self.R_accept or s_along >= seg_len:
             if self.seg_idx < len(self.waypoints) - 2:
                 self.seg_idx += 1
-                self.y_int *= 0.25  # soften integral state at corners
+                self.y_int *= 0.25
                 p_k = self.waypoints[self.seg_idx]
                 p_next = self.waypoints[self.seg_idx + 1]
+                alpha_k = np.arctan2(p_next[1] - p_k[1], p_next[0] - p_k[0])
+                dx, dy = p[0] - p_k[0], p[1] - p_k[1]
             else:
                 self.finished = True
 
-        alpha_k = np.arctan2(p_next[1] - p_k[1], p_next[0] - p_k[0])
-        dx, dy = p[0] - p_k[0], p[1] - p_k[1]
         ye = -dx * np.sin(alpha_k) + dy * np.cos(alpha_k)
 
         if self.use_ilos:
-            # Fossen's bounded integral LOS law
             self.y_int += dt * (self.Delta * ye) / (self.Delta**2 + (ye + self.kappa * self.y_int)**2)
             chi_r = np.arctan2(-(ye + self.kappa * self.y_int), self.Delta)
         else:
