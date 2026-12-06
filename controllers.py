@@ -8,7 +8,7 @@ class PolePlacedAutopilot:
     Includes feedforward cruise trim, derivative on estimated yaw rate, and anti-windup.
     """
 
-    def __init__(self, model, wn_psi=0.55, zeta_psi=0.85, p_psi=0.30,
+    def __init__(self, model, wn_psi=0.70, zeta_psi=0.90, p_psi=0.30,
                  wn_u=0.45, zeta_u=0.90):
         self.model = model
 
