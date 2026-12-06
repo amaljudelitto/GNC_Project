@@ -15,17 +15,17 @@ class ASVModel:
     def __init__(self):
         # Rigid-body + added mass inertia
         self.m11 = 450.0   # kg (m - X_udot)
-        self.m22 = 620.0   # kg (m - Y_vdot)
-        self.m33 = 520.0   # kg*m^2 (I_z - N_rdot)
+        self.m22 = 500.0   # kg (m - Y_vdot)
+        self.m33 = 480.0   # kg*m^2 (I_z - N_rdot)
 
         # Linear and quadratic hydrodynamic damping
         self.du1, self.du2 = 45.0, 18.0
-        self.dv1, self.dv2 = 220.0, 120.0
-        self.dr1, self.dr2 = 300.0, 150.0
+        self.dv1, self.dv2 = 380.0, 140.0
+        self.dr1, self.dr2 = 420.0, 160.0
 
         # Rudder hydrodynamic coefficients (scaled by u_r^2)
-        self.Y_delta = 6.0    # N / (rad * (m/s)^2)
-        self.N_delta = 25.0   # N*m / (rad * (m/s)^2)
+        self.Y_delta = 12.0    # N / (rad * (m/s)^2)
+        self.N_delta = 120.0   # N*m / (rad * (m/s)^2) -> strong turning authority
 
         # Actuator saturation limits
         self.Tp_min, self.Tp_max = 0.0, 2200.0
