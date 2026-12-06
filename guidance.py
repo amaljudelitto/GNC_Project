@@ -8,7 +8,7 @@ class WaypointLOSGuidance:
     for multi-waypoint path following.
     """
 
-    def __init__(self, waypoints, delta_lookahead=22.0, R_accept=14.0,
+    def __init__(self, waypoints, delta_lookahead=32.0, R_accept=14.0,
                  use_ilos=False, kappa=0.18):
         self.waypoints = np.array(waypoints, dtype=float)
         self.Delta = delta_lookahead
