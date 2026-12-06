@@ -58,7 +58,7 @@ class ExtendedKalmanFilter:
         self.model = model
         self.R = np.diag([sigma_pos**2, sigma_pos**2, np.deg2rad(sigma_psi_deg)**2])
         # Process noise spectral density (accounts for unmodeled currents/waves)
-        self.Q_cont = np.diag([1e-3, 1e-3, 1e-4, 0.08, 0.15, 0.04])
+        self.Q_cont = np.diag([1e-4, 1e-4, 1e-5, 0.005, 0.005, 0.002])
         self.x_hat = np.zeros(6)
         self.P = np.eye(6)
 
